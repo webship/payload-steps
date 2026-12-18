@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/payload-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/payload-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/payload-steps) · [GitHub](https://github.com/webship/payload-steps) · [Issues](https://github.com/webship/payload-steps/issues) · [Releases](https://github.com/webship/payload-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/payload-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing a Payload app, its admin and the website
 of its official website template, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation
@@ -285,8 +289,12 @@ same collapsible part of the admin).
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/payload-steps
+npm install --save-dev webship-js @webship-js/payload-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-payload`](https://webship.co/docs/webship-workspace/1.0.x/plugins/payload) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-payload#install).
 
 ## How the steps find things and wait
 
@@ -332,6 +340,17 @@ npm install --save-dev @webship-js/payload-steps
 - **Failures say what was found.** `The list counts 18 documents, not 17.`,
   `The field "Categories" does not hold "Design". It holds "News".`, with a hint
   on where to look.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Payload (the build makes them with its own tools).
+
+| User | Role in Payload | What they can do |
+| --- | --- | --- |
+| `administrator` | roles: administrator (template field) | Every collection, users |
+| `editor` | roles: editor (template field) | Content collections only |
+
+Roles as Payload documents them: https://payloadcms.com/docs/access-control/overview
 
 ## Accounts
 
